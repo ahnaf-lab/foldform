@@ -3,6 +3,7 @@
 from .crease import Crease, Vertex
 from .geometry import Point
 from .grid import CreasePattern, generate_crease_pattern, seed_to_int
+from .render import render_svg, save_svg
 from .validation import ValidationReport, VertexReport, validate_pattern
 
 __all__ = [
@@ -15,4 +16,6 @@ __all__ = [
     "ValidationReport",
     "VertexReport",
     "validate_pattern",
+    "render_svg",
+    "save_svg",
 ]
