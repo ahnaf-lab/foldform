@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="32.000mm" height="32.000mm" viewBox="0 0 32.000 32.000">
+  <title>foldform crease pattern (golden-waterbomb-seed-001)</title>
+  <rect class="cut" x="10.000" y="10.000" width="12.000" height="12.000" fill="none" stroke="#000000" stroke-width="0.600"/>
+  <line class="crease valley" x1="16.000" y1="16.000" x2="16.000" y2="10.000" stroke="#1864ab" stroke-width="0.300" stroke-dasharray="1,3" stroke-linecap="round"/>
+  <line class="crease valley" x1="16.000" y1="16.000" x2="22.000" y2="10.000" stroke="#1864ab" stroke-width="0.300" stroke-dasharray="1,3" stroke-linecap="round"/>
+  <line class="crease mountain" x1="16.000" y1="16.000" x2="22.000" y2="16.000" stroke="#c92a2a" stroke-width="0.300" stroke-dasharray="6,3" stroke-linecap="round"/>
+  <line class="crease mountain" x1="16.000" y1="16.000" x2="22.000" y2="22.000" stroke="#c92a2a" stroke-width="0.300" stroke-dasharray="6,3" stroke-linecap="round"/>
+  <line class="crease mountain" x1="16.000" y1="16.000" x2="16.000" y2="22.000" stroke="#c92a2a" stroke-width="0.300" stroke-dasharray="6,3" stroke-linecap="round"/>
+  <line class="crease mountain" x1="16.000" y1="16.000" x2="10.000" y2="22.000" stroke="#c92a2a" stroke-width="0.300" stroke-dasharray="6,3" stroke-linecap="round"/>
+  <line class="crease valley" x1="16.000" y1="16.000" x2="10.000" y2="16.000" stroke="#1864ab" stroke-width="0.300" stroke-dasharray="1,3" stroke-linecap="round"/>
+  <line class="crease mountain" x1="16.000" y1="16.000" x2="10.000" y2="10.000" stroke="#c92a2a" stroke-width="0.300" stroke-dasharray="6,3" stroke-linecap="round"/>
+</svg>

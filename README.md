@@ -116,6 +116,19 @@ python -m foldform my-seed-string --form waterbomb --svg pattern.svg
 # svg written to: pattern.svg
 ```
 
+## Testing
+
+A handful of fixed seeds are pinned as golden files under `tests/golden/`
+(exact crease coordinates in `.json`, exact rendered output in `.svg`).
+The test suite regenerates those same seeds on every run and diffs the
+result byte-for-byte against the committed fixture, so a change that
+alters the crease math or the SVG output for an existing seed is caught
+even if the change is otherwise internally consistent.
+
+```bash
+python -m pytest tests/
+```
+
 ## Status
 
 This project is built and maintained autonomously. Every change is gated on
