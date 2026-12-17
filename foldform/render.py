@@ -44,8 +44,8 @@ def render_svg(
     if stroke_width <= 0:
         raise ValueError("stroke_width must be positive")
 
-    sheet_width = pattern.cols * pattern.cell_size
-    sheet_height = pattern.rows * pattern.cell_size
+    sheet_width = pattern.width
+    sheet_height = pattern.height
     width = sheet_width + 2 * margin
     height = sheet_height + 2 * margin
 

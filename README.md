@@ -6,12 +6,14 @@ crease pattern. Every pattern is validated against Maekawa's and Kawasaki's
 theorems before it is returned, so what comes out is always, in principle,
 foldable into something physical.
 
-The current milestone adds an SVG renderer: every validated pattern can
-be turned into a print-ready SVG document, with mountain creases drawn
-dashed red, valley creases drawn dash-dot blue, and the grid boundary
-drawn as a solid black cut line -- the conventions most paper-folding
-diagrams use. Rendering the same pattern twice always produces
-byte-identical output.
+The current milestone adds selectable base forms: alongside the repeating
+crease grid, a seed can compile into a **waterbomb base** (the classic
+8-crease square base, folded from the center to its corners and edge
+midpoints) or a **simple star** (an n-pointed star with alternating long
+and short spokes from the center). Which base form a seed produces is
+itself deterministic -- the same seed always picks the same form, and
+every form is validated against Maekawa's and Kawasaki's theorems before
+it is returned.
 
 ## Install
 
@@ -61,6 +63,29 @@ b = generate_crease_pattern("my-seed")
 assert [c.fold for c in a.creases] == [c.fold for c in b.creases]
 ```
 
+To let the seed pick a base form -- grid, waterbomb base, or simple star --
+instead of always generating a grid:
+
+```python
+from foldform import generate_base_form, choose_base_form, BASE_FORMS
+
+print(BASE_FORMS)              # ("grid", "waterbomb", "star")
+print(choose_base_form("x"))   # whichever form that seed maps to
+
+pattern = generate_base_form("x")          # form chosen deterministically from the seed
+pattern = generate_base_form("x", form="waterbomb")   # or request one explicitly
+pattern = generate_base_form("x", form="star", points=5, size=20.0)
+```
+
+Each form can also be generated directly:
+
+```python
+from foldform import generate_waterbomb_base, generate_simple_star
+
+waterbomb = generate_waterbomb_base("x", size=10.0)   # 1 vertex, 8 creases
+star = generate_simple_star("x", points=6, size=10.0) # 1 vertex, 12 creases
+```
+
 To render a pattern as a print-ready SVG:
 
 ```python
@@ -81,12 +106,13 @@ From the command line:
 ```bash
 python -m foldform my-seed-string
 # seed: my-seed-string
-# grid: 5x5 (25 vertices, 100 creases)
+# form: star                (chosen deterministically from the seed)
+# pattern: 1 vertices, 12 creases
 # valid: True
-# all 25 vertices are flat-foldable
+# all 1 vertices are flat-foldable
 
-python -m foldform my-seed-string --svg pattern.svg
-# ...same report as above, plus:
+python -m foldform my-seed-string --form waterbomb --svg pattern.svg
+# ...same report, for the explicitly requested form, plus:
 # svg written to: pattern.svg
 ```
 

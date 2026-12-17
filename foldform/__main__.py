@@ -1,11 +1,11 @@
-"""Command-line entry point: python -m foldform <seed> [rows] [cols] [--svg PATH]"""
+"""Command-line entry point: python -m foldform <seed> [rows] [cols] [--form FORM] [--svg PATH]"""
 
 from __future__ import annotations
 
 import argparse
 from typing import List, Optional
 
-from .grid import generate_crease_pattern
+from .base_forms import BASE_FORMS, choose_base_form, generate_base_form
 from .render import save_svg
 
 
@@ -15,8 +15,14 @@ def main(argv: Optional[List[str]] = None) -> int:
         description="Compile a seed string into a validated flat-foldable crease pattern.",
     )
     parser.add_argument("seed", help="any string; the same seed always produces the same pattern")
-    parser.add_argument("rows", nargs="?", type=int, default=5)
-    parser.add_argument("cols", nargs="?", type=int, default=5)
+    parser.add_argument("rows", nargs="?", type=int, default=5, help="grid form only")
+    parser.add_argument("cols", nargs="?", type=int, default=5, help="grid form only")
+    parser.add_argument(
+        "--form",
+        choices=BASE_FORMS,
+        default=None,
+        help="base form to generate; default: chosen deterministically from the seed",
+    )
     parser.add_argument(
         "--svg",
         metavar="PATH",
@@ -24,13 +30,16 @@ def main(argv: Optional[List[str]] = None) -> int:
     )
     args = parser.parse_args(argv)
 
-    pattern = generate_crease_pattern(args.seed, rows=args.rows, cols=args.cols)
+    form = args.form or choose_base_form(args.seed)
+    if form == "grid":
+        pattern = generate_base_form(args.seed, form=form, rows=args.rows, cols=args.cols)
+    else:
+        pattern = generate_base_form(args.seed, form=form)
+
     report = pattern.validate()
     print(f"seed: {args.seed}")
-    print(
-        f"grid: {pattern.rows}x{pattern.cols} "
-        f"({len(pattern.vertices)} vertices, {len(pattern.creases)} creases)"
-    )
+    print(f"form: {form}")
+    print(f"pattern: {len(pattern.vertices)} vertices, {len(pattern.creases)} creases")
     print(f"valid: {report.is_valid}")
     print(report.summary())
 

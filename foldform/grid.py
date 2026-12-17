@@ -30,13 +30,32 @@ def seed_to_int(seed: str) -> int:
 
 class CreasePattern:
     def __init__(
-        self, seed: str, rows: int, cols: int, cell_size: float, vertices: List[Vertex]
+        self,
+        seed: str,
+        vertices: List[Vertex],
+        rows: int = None,
+        cols: int = None,
+        cell_size: float = None,
+        width: float = None,
+        height: float = None,
+        form: str = "grid",
     ):
+        if width is None or height is None:
+            if rows is None or cols is None or cell_size is None:
+                raise ValueError(
+                    "either width/height or rows/cols/cell_size must be given"
+                )
+            width = cols * cell_size
+            height = rows * cell_size
+
         self.seed = seed
         self.rows = rows
         self.cols = cols
         self.cell_size = cell_size
         self.vertices = vertices
+        self.width = width
+        self.height = height
+        self.form = form
 
     @property
     def creases(self) -> List[Crease]:
@@ -93,7 +112,7 @@ def generate_crease_pattern(
             vertices.append(Vertex(point=center, creases=creases))
 
     pattern = CreasePattern(
-        seed=seed, rows=rows, cols=cols, cell_size=cell_size, vertices=vertices
+        seed=seed, rows=rows, cols=cols, cell_size=cell_size, vertices=vertices, form="grid"
     )
     report = pattern.validate()
     if not report.is_valid:
