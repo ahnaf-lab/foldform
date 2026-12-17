@@ -19,12 +19,14 @@ def main(argv: Optional[List[str]] = None) -> int:
     cols = int(argv[2]) if len(argv) > 2 else 5
 
     pattern = generate_crease_pattern(seed, rows=rows, cols=cols)
+    report = pattern.validate()
     print(f"seed: {seed}")
     print(
         f"grid: {pattern.rows}x{pattern.cols} "
         f"({len(pattern.vertices)} vertices, {len(pattern.creases)} creases)"
     )
-    print(f"valid: {pattern.is_valid()}")
+    print(f"valid: {report.is_valid}")
+    print(report.summary())
     return 0
 
 

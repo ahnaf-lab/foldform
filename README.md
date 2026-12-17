@@ -6,11 +6,12 @@ crease pattern. Every pattern is validated against Maekawa's and Kawasaki's
 theorems before it is returned, so what comes out is always, in principle,
 foldable into something physical.
 
-The current milestone implements the crease-pattern grid itself: a fixed
-base fold topology (a regular grid of 4-crease "plus" vertices) whose
-mountain/valley labeling is derived from a hash of the seed string. Later
-milestones add the outer boundary shape and SVG rendering for printing and
-folding by hand.
+The current milestone adds detailed fold validation: every vertex is
+checked against Maekawa's theorem (mountain/valley fold-count parity)
+and Kawasaki's theorem (alternating angle sums), and a failing vertex
+comes back with a human-readable reason instead of a bare pass/fail
+flag. Later milestones add the outer boundary shape and SVG rendering
+for printing and folding by hand.
 
 ## Install
 
@@ -41,6 +42,17 @@ print(len(pattern.creases))      # 100
 print(pattern.creases[0].fold)   # "M" or "V"
 ```
 
+For a detailed fold-validation report instead of a bare pass/fail flag:
+
+```python
+report = pattern.validate()
+print(report.is_valid)   # True
+print(report.summary())  # "all 25 vertices are flat-foldable"
+
+for vertex_report in report.violations:
+    print(vertex_report.vertex.point, vertex_report.reasons)
+```
+
 The same seed always produces the same pattern:
 
 ```python
@@ -56,6 +68,7 @@ python -m foldform my-seed-string
 # seed: my-seed-string
 # grid: 5x5 (25 vertices, 100 creases)
 # valid: True
+# all 25 vertices are flat-foldable
 ```
 
 ## Status

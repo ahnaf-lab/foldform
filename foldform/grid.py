@@ -17,6 +17,7 @@ from typing import List
 
 from .crease import Crease, Fold, Vertex
 from .geometry import Point
+from .validation import ValidationReport, validate_pattern
 
 _ARM_OFFSETS = [(0.0, -1.0), (1.0, 0.0), (0.0, 1.0), (-1.0, 0.0)]  # N, E, S, W
 
@@ -44,11 +45,15 @@ class CreasePattern:
             result.extend(vertex.creases)
         return result
 
+    def validate(self) -> ValidationReport:
+        """Check every vertex against Maekawa's and Kawasaki's theorems."""
+        return validate_pattern(self.vertices)
+
     def is_valid(self) -> bool:
-        return all(vertex.is_flat_foldable() for vertex in self.vertices)
+        return self.validate().is_valid
 
     def violations(self) -> List[Vertex]:
-        return [vertex for vertex in self.vertices if not vertex.is_flat_foldable()]
+        return [report.vertex for report in self.validate().violations]
 
 
 def generate_crease_pattern(
@@ -90,8 +95,10 @@ def generate_crease_pattern(
     pattern = CreasePattern(
         seed=seed, rows=rows, cols=cols, cell_size=cell_size, vertices=vertices
     )
-    if not pattern.is_valid():
+    report = pattern.validate()
+    if not report.is_valid:
         raise RuntimeError(
-            "generated crease pattern failed Maekawa/Kawasaki validation"
+            f"generated crease pattern failed Maekawa/Kawasaki validation:\n"
+            f"{report.summary()}"
         )
     return pattern
